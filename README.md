@@ -80,7 +80,7 @@ semantic_model_subfolder = "SHPMS.SemanticModel"
 report_subfolder = "SHPMS.Report"
 # --------------------------
 ```
-**Explanation**: This section imports necessary Python modules (`os` for path operations, `re` for regular expressions, `json` for JSON parsing, `datetime` for timestamps) and defines the user-configurable paths for the Power BI project. This is the only part of the code a user needs to modify.
+This section imports necessary Python modules (`os` for path operations, `re` for regular expressions, `json` for JSON parsing, `datetime` for timestamps) and defines the user-configurable paths for the Power BI project. This is the only part of the code a user needs to modify.
 
 ---
 
@@ -94,7 +94,7 @@ def get_all_tmdl_files(base_path):
                 tmdl_files.append(os.path.join(root, file))
     return tmdl_files
 ```
-**Explanation**: This helper function takes a directory path and recursively searches through it to find all files ending with `.tmdl`. These files contain the definitions of tables, columns, and measures in a Power BI semantic model.
+This helper function takes a directory path and recursively searches through it to find all files ending with `.tmdl`. These files contain the definitions of tables, columns, and measures in a Power BI semantic model.
 
 ---
 
@@ -123,7 +123,7 @@ def parse_tmdl_definitions(file_path):
 
     return table_name, columns, measures
 ```
-**Explanation**: This function reads a single `.tmdl` file. It uses regular expressions to identify and extract the table name (if present), all column names defined within that table, and all measure names defined within that table or model.
+This function reads a single `.tmdl` file. It uses regular expressions to identify and extract the table name (if present), all column names defined within that table, and all measure names defined within that table or model.
 
 ---
 
@@ -139,7 +139,7 @@ def parse_relationships_tmdl(file_path):
             used_references.add(col_ref)
     return used_references
 ```
-**Explanation**: This function specifically parses the `relationships.tmdl` file. It looks for `fromColumn` and `toColumn` entries, which indicate that a column is part of a relationship between two tables, thus marking it as "used."
+This function specifically parses the `relationships.tmdl` file. It looks for `fromColumn` and `toColumn` entries, which indicate that a column is part of a relationship between two tables, thus marking it as "used."
 
 ---
 
@@ -155,7 +155,7 @@ def find_references_in_json(json_data, all_definitions_flat):
             found_references.add(definition)
     return found_references
 ```
-**Explanation**: This function is crucial for identifying usage within Power BI reports. It takes the content of a JSON file (which defines report visuals, pages, etc.) and a flat list of all known column and measure names. It then performs a string search to see if any of these column or measure names appear within the JSON content, marking them as "used."
+This function is crucial for identifying usage within Power BI reports. It takes the content of a JSON file (which defines report visuals, pages, etc.) and a flat list of all known column and measure names. It then performs a string search to see if any of these column or measure names appear within the JSON content, marking them as "used."
 
 ---
 
@@ -299,7 +299,7 @@ def main():
 if __name__ == "__main__":
     main()
 ```
-**Explanation**: This is the main execution block of the script.
+This is the main execution block of the script.
 *   It sets up the full paths to the semantic model and report folders using the user-defined configurations.
 *   It then calls the parsing functions to gather all column and measure definitions.
 *   It identifies used references by checking relationships, DAX expressions within other `.tmdl` files, and references within `.json` report files.
